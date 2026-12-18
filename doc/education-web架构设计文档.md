@@ -94,7 +94,7 @@ apps/*              ← 可依赖全部共享包
 |---|---|---|
 | 包管理 | pnpm 10.33.4 | workspace + `catalog:` 统一第三方版本；`onlyBuiltDependencies` 放行 esbuild |
 | 任务编排 | Turborepo 2.x | 缓存 `build` / `typecheck`；`env: ["VITE_*"]`，`.env.*` 纳入 `globalDependencies` |
-| 运行时 | Node >= 20.19.0 | `.nvmrc` 固定 20.19.0 |
+| 运行时 | Node >= 22.22.2 | `.nvmrc` 固定 22.22.2 |
 | 基础框架 | React 18.3.1 + TypeScript 5.9 + Vite 7.3 | 三端统一版本 |
 | 路由 | React Router v7（library 模式，`react-router` 包） | `createBrowserRouter` + 懒加载 + 守卫 + `basename` |
 | 服务端状态 | TanStack Query v5 | `retry: 1`、`staleTime: 30s`、关闭窗口聚焦重取 |
@@ -104,7 +104,7 @@ apps/*              ← 可依赖全部共享包
 | H5 UI | antd-mobile 5 | 预编译普通 CSS，通过 `--adm-*` 变量定制 |
 | 原子化样式 | Tailwind v4 | PC 端 `@tailwindcss/vite`；H5 端 `@tailwindcss/postcss` |
 | H5 适配 | `postcss-px-to-viewport-8-plugin` + 动态根字号 | 375 设计稿；详见 6.3 |
-| 测试 | Vitest 4 + jsdom 26 + Testing Library | jsdom 锁定 26.x 以兼容 Node 20 |
+| 测试 | Vitest 4 + jsdom 26 + Testing Library | jsdom 锁定 26.x（测试环境已适配） |
 | 规范 | ESLint 9 flat + Prettier 3 + husky 9 + lint-staged | 提交前自动修复与格式化 |
 
 ## 4. 应用内部架构

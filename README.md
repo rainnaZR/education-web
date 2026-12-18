@@ -42,7 +42,7 @@ src/
 
 ## 环境要求
 
-- Node >= 20.19（见 `.nvmrc`，当前 20.19.0）
+- Node >= 22.22.2（见 `.nvmrc`，当前要求 22.22.2）
 - pnpm 10.33.4（`packageManager` 已固定）
 - H5 目标机型 iPhone 8 / 12 / 16，基线 iOS 16.4+（iPhone 8 需在 iOS 16.7）
 
