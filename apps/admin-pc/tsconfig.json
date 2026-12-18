@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@education/common": ["../../packages/common/src/index.ts"],
+      "@education/request": ["../../packages/request/src/index.ts"],
+      "@education/api": ["../../packages/api/src/index.ts"],
+      "@education/config/vite": ["../../packages/config/vite.d.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "education-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "dev:admin": "pnpm --filter @education/admin-pc dev",
+    "dev:student": "pnpm --filter @education/student-pc dev",
+    "dev:h5": "pnpm --filter @education/student-h5 dev",
+    "build": "turbo run build",
+    "build:admin": "pnpm --filter @education/admin-pc build",
+    "build:student": "pnpm --filter @education/student-pc build",
+    "build:h5": "pnpm --filter @education/student-h5 build",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@education/config": "workspace:*",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "eslint": "catalog:",
+    "husky": "catalog:",
+    "jsdom": "catalog:",
+    "lint-staged": "catalog:",
+    "prettier": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{js,mjs,cjs,css,json,md,html,yaml,yml}": [
+      "prettier --write"
+    ]
+  }
+}
