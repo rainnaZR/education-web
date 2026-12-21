@@ -31,7 +31,11 @@ src/
 ├─ app/          router.tsx providers.tsx queryClient.ts theme.ts request.ts（PC 另有 message.ts）
 ├─ components/   AuthGuard / ErrorBoundary / RouteError / PageLoading
 ├─ layouts/      AdminLayout | StudentLayout | MobileLayout
-├─ pages/        login / home / error/Forbidden / error/NotFound
+├─ pages/
+│  ├─ login / home / error/Forbidden / error/NotFound
+│  ├─ content/units、content/vocabularies   （admin-pc：单元管理、单词管理 + 批量导入）
+│  └─ units/、units/detail、units/cards、units/dictation （学生端：单元列表、单词表、记忆卡、听音写词）
+├─ utils/        audio.ts（学生端发音播放：audioUrl 优先，speechSynthesis 兜底）
 ├─ stores/       auth.ts（Zustand + 按端隔离的 storage）
 ├─ styles/       index.css（Tailwind v4 @theme + 最小 reset）
 ├─ main.tsx

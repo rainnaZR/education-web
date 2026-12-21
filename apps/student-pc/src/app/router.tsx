@@ -8,6 +8,10 @@ import { StudentLayout } from '@/layouts/StudentLayout';
 
 const LoginPage = lazy(() => import('@/pages/login'));
 const HomePage = lazy(() => import('@/pages/home'));
+const UnitListPage = lazy(() => import('@/pages/units'));
+const UnitDetailPage = lazy(() => import('@/pages/units/detail'));
+const VocabularyCardsPage = lazy(() => import('@/pages/units/cards'));
+const DictationPage = lazy(() => import('@/pages/units/dictation'));
 const ForbiddenPage = lazy(() => import('@/pages/error/Forbidden'));
 const NotFoundPage = lazy(() => import('@/pages/error/NotFound'));
 
@@ -33,7 +37,13 @@ export const router = createBrowserRouter(
         {
           path: '/',
           element: <StudentLayout />,
-          children: [{ index: true, element: withSuspense(<HomePage />) }],
+          children: [
+            { index: true, element: withSuspense(<HomePage />) },
+            { path: 'units', element: withSuspense(<UnitListPage />) },
+            { path: 'units/:unitId', element: withSuspense(<UnitDetailPage />) },
+            { path: 'units/:unitId/cards', element: withSuspense(<VocabularyCardsPage />) },
+            { path: 'units/:unitId/dictation', element: withSuspense(<DictationPage />) },
+          ],
         },
         {
           path: '/403',

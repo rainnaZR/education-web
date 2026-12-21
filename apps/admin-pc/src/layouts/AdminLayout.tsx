@@ -1,10 +1,30 @@
-import { DashboardOutlined, LogoutOutlined } from '@ant-design/icons';
+import {
+  BookOutlined,
+  DashboardOutlined,
+  FileTextOutlined,
+  LogoutOutlined,
+  ReadOutlined,
+} from '@ant-design/icons';
 import { Button, Layout, Menu, Space, Typography } from 'antd';
+import type { MenuProps } from 'antd';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { queryClient } from '@/app/queryClient';
 import { useAuthStore } from '@/stores/auth';
 
 const { Content, Header, Sider } = Layout;
+
+const menuItems: MenuProps['items'] = [
+  { key: '/', icon: <DashboardOutlined />, label: '首页' },
+  {
+    key: 'content',
+    icon: <ReadOutlined />,
+    label: '内容管理',
+    children: [
+      { key: '/content/units', icon: <BookOutlined />, label: '单元管理' },
+      { key: '/content/vocabularies', icon: <FileTextOutlined />, label: '英语单词' },
+    ],
+  },
+];
 
 export function AdminLayout() {
   const navigate = useNavigate();
@@ -30,7 +50,8 @@ export function AdminLayout() {
           theme="dark"
           mode="inline"
           selectedKeys={[selectedKey]}
-          items={[{ key: '/', icon: <DashboardOutlined />, label: '首页' }]}
+          defaultOpenKeys={['content']}
+          items={menuItems}
           onClick={({ key }) => navigate(key)}
         />
       </Sider>

@@ -8,6 +8,8 @@ import { AdminLayout } from '@/layouts/AdminLayout';
 
 const LoginPage = lazy(() => import('@/pages/login'));
 const HomePage = lazy(() => import('@/pages/home'));
+const UnitManagePage = lazy(() => import('@/pages/content/units'));
+const VocabularyManagePage = lazy(() => import('@/pages/content/vocabularies'));
 const ForbiddenPage = lazy(() => import('@/pages/error/Forbidden'));
 const NotFoundPage = lazy(() => import('@/pages/error/NotFound'));
 
@@ -33,7 +35,11 @@ export const router = createBrowserRouter(
         {
           path: '/',
           element: <AdminLayout />,
-          children: [{ index: true, element: withSuspense(<HomePage />) }],
+          children: [
+            { index: true, element: withSuspense(<HomePage />) },
+            { path: 'content/units', element: withSuspense(<UnitManagePage />) },
+            { path: 'content/vocabularies', element: withSuspense(<VocabularyManagePage />) },
+          ],
         },
         {
           path: '/403',
