@@ -3,8 +3,17 @@ import { useQuery } from '@tanstack/react-query';
 import { Button, ProgressBar, Tag, Toast } from 'antd-mobile';
 import { useNavigate } from 'react-router';
 import { useSubject } from '@/hooks/useSubject';
-import { EmptyState, ErrorState, LoadingState, SectionCard, SubjectIcon } from '@/components/ui';
+import {
+  CartoonIcon,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  SectionCard,
+  SubjectIcon,
+  type CartoonIconName,
+} from '@/components/ui';
 import { PageLayout } from '@/layouts/PageLayout';
+import { buildSubjectCardStyle } from '@/utils/subjectCard';
 import { calcStudiedPercent, formatUnitTitle, getCurrentUnit } from '@/utils/units';
 
 export default function SubjectHomePage() {
@@ -38,58 +47,56 @@ export default function SubjectHomePage() {
     navigate(`/subjects/english/units/${currentUnit.id}/${modulePath}`);
   };
 
+  const renderModuleEntry = (
+    key: string,
+    icon: CartoonIconName,
+    title: string,
+    description: string,
+    onClick: () => void,
+  ) => (
+    <button
+      key={key}
+      type="button"
+      className="flex min-h-[56px] w-full cursor-pointer items-center gap-3 rounded-card border-0 bg-white/75 px-3 py-2.5 text-left shadow-[inset_0_0_0_1px_rgba(15,23,42,0.04)] transition-transform duration-150 active:scale-[0.99] active:bg-white"
+      onClick={onClick}
+    >
+      <span
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-badge"
+        style={{ backgroundColor: `${subject.color}18`, color: subject.color }}
+      >
+        <CartoonIcon name={icon} size={22} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-semibold text-slate-800">{title}</span>
+        <span className="mt-0.5 block text-xs text-slate-500">{description}</span>
+      </span>
+      <CartoonIcon name="chevronRight" size={18} className="text-slate-400" />
+    </button>
+  );
+
   const renderModuleEntries = () => {
     return subject.modules.map((moduleKey) => {
       if (moduleKey === 'units') {
-        return (
-          <button
-            key={moduleKey}
-            type="button"
-            className="flex w-full items-center justify-between min-h-[52px] rounded-xl border-0 bg-slate-50 px-3 py-3 text-left transition-transform duration-150 active:scale-[0.99] active:bg-slate-100"
-            onClick={() => navigate(unitBasePath)}
-          >
-            <span>
-              <span className="block text-sm font-medium text-slate-800">单元学习</span>
-              <span className="mt-0.5 block text-xs text-slate-500">共 {units.length} 个单元</span>
-            </span>
-            <span className="text-slate-300">›</span>
-          </button>
+        return renderModuleEntry('units', 'units', '单元学习', `共 ${units.length} 个单元`, () =>
+          navigate(unitBasePath),
         );
       }
       if (moduleKey === 'wordCards') {
-        return (
-          <button
-            key={moduleKey}
-            type="button"
-            className="flex w-full items-center justify-between min-h-[52px] rounded-xl border-0 bg-slate-50 px-3 py-3 text-left transition-transform duration-150 active:scale-[0.99] active:bg-slate-100"
-            onClick={() => openEnglishModule('cards')}
-          >
-            <span>
-              <span className="block text-sm font-medium text-slate-800">单词记忆卡</span>
-              <span className="mt-0.5 block text-xs text-slate-500">
-                {currentUnit ? '英→中 / 中→英 翻卡自评' : '请先选择学习单元'}
-              </span>
-            </span>
-            <span className="text-slate-300">›</span>
-          </button>
+        return renderModuleEntry(
+          'wordCards',
+          'cards',
+          '单词记忆卡',
+          currentUnit ? '英→中 / 中→英 翻卡自评' : '请先选择学习单元',
+          () => openEnglishModule('cards'),
         );
       }
       if (moduleKey === 'dictation') {
-        return (
-          <button
-            key={moduleKey}
-            type="button"
-            className="flex w-full items-center justify-between min-h-[52px] rounded-xl border-0 bg-slate-50 px-3 py-3 text-left transition-transform duration-150 active:scale-[0.99] active:bg-slate-100"
-            onClick={() => openEnglishModule('dictation')}
-          >
-            <span>
-              <span className="block text-sm font-medium text-slate-800">听音写词</span>
-              <span className="mt-0.5 block text-xs text-slate-500">
-                {currentUnit ? '听发音，拼写单词' : '请先选择学习单元'}
-              </span>
-            </span>
-            <span className="text-slate-300">›</span>
-          </button>
+        return renderModuleEntry(
+          'dictation',
+          'dictation',
+          '听音写词',
+          currentUnit ? '听发音，拼写单词' : '请先选择学习单元',
+          () => openEnglishModule('dictation'),
         );
       }
       return null;
@@ -104,23 +111,38 @@ export default function SubjectHomePage() {
       {!isLoading && !isError && (
         <div className="space-y-3">
           <section
-            className="rounded-card p-4"
-            style={{
-              backgroundColor: `${subject.color}14`,
-              boxShadow: `0 8px 24px ${subject.color}1a`,
-            }}
+            className="relative overflow-hidden rounded-panel p-4"
+            style={buildSubjectCardStyle(subject)}
           >
-            <div className="flex items-center gap-3">
-              <SubjectIcon subject={subject.key} size={52} />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -right-8 -top-9 h-32 w-32 rounded-full bg-white/40"
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -bottom-9 -left-7 h-28 w-28 rounded-full bg-white/25"
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute right-4 top-4 h-2 w-2 rounded-full bg-white/90 shadow-[0_0_0_3px_rgba(255,255,255,0.25)]"
+            />
+            <div className="relative flex items-center gap-3">
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-badge bg-white/90 shadow-card ring-1 ring-white/80">
+                <SubjectIcon subject={subject.key} size={54} />
+              </span>
               <div className="min-w-0 flex-1">
-                <h1 className="m-0 text-lg font-semibold text-slate-800">{subject.label}</h1>
-                <p className="mt-1 mb-0 text-xs text-slate-500">{units.length} 个单元</p>
+                <h1 className="m-0 text-xl font-bold tracking-tight text-slate-800">
+                  {subject.label}
+                </h1>
+                <p className="mt-1 mb-0 text-xs font-semibold text-slate-700/80">
+                  {units.length} 个单元
+                </p>
               </div>
             </div>
             {isEnglish && totalVocab > 0 && (
-              <div className="mt-3 rounded-lg bg-white/70 p-3">
+              <div className="relative mt-3 rounded-badge bg-white/90 p-3 shadow-card">
                 <ProgressBar percent={overallPercent} />
-                <p className="mt-2 mb-0 text-xs text-slate-500">
+                <p className="mt-2 mb-0 text-xs font-medium text-slate-600">
                   共 {totalVocab} 个单词，已学 {totalStudied}，已掌握 {totalMastered}
                 </p>
               </div>

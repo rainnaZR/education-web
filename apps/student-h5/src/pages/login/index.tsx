@@ -3,7 +3,7 @@ import { isSafeInternalPath } from '@education/common';
 import { useMutation } from '@tanstack/react-query';
 import { Button, Form, Input, SafeArea, Toast } from 'antd-mobile';
 import { useNavigate, useSearchParams } from 'react-router';
-import { SubjectIcon } from '@/components/ui';
+import { CartoonIcon } from '@/components/ui';
 import { useAuthStore } from '@/stores/auth';
 
 export default function LoginPage() {
@@ -29,7 +29,9 @@ export default function LoginPage() {
       <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center px-6 pb-16">
         <div className="rounded-card bg-white/90 p-5 shadow-card backdrop-blur">
           <div className="mb-6 flex flex-col items-center">
-            <SubjectIcon subject="english" size={56} />
+            <span className="flex h-16 w-16 items-center justify-center rounded-[20%] bg-gradient-to-br from-[#1677ff] to-[#4096ff] text-white shadow-[0_8px_20px_rgba(22,119,255,0.28)]">
+              <CartoonIcon name="logo" size={38} />
+            </span>
             <h1 className="mt-4 mb-1 text-center text-2xl font-bold tracking-tight text-slate-800">
               学生学习平台
             </h1>

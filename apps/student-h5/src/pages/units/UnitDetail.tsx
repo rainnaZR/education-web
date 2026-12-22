@@ -105,10 +105,7 @@ export default function UnitDetailPage() {
           <ErrorState onRetry={() => void vocabQuery.refetch()} />
         )}
         {isEnglish && !vocabQuery.isLoading && !vocabQuery.isError && vocabularies.length === 0 && (
-          <EmptyState
-            title="这个单元还没有单词"
-            description="等待家长在管理端录入或批量导入单词。"
-          />
+          <EmptyState title="这个单元还没有单词" description="等家长添加单词后再来看看吧。" />
         )}
         {isEnglish &&
           !vocabQuery.isLoading &&

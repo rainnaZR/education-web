@@ -1,20 +1,185 @@
 import { findSubjectByLabel, resolveSubject } from '@education/common';
+import type { ReactNode } from 'react';
 
-const ICON_PATHS: Record<string, string> = {
-  chinese: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm3 4h8M8 12h8M8 16h5',
-  math: 'M5 6h14M5 12h14M5 18h14M12 4v16M7 9l2 2-2 2M17 15l-2 2 2 2',
-  english: 'M4 5h16v12H9l-5 4V5Zm4 4h8M8 12h5',
-  physics: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5v4l3 2M4 12h2M18 12h2',
-  chemistry: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 14h9',
-  biology:
-    'M12 21c5-2 8-5 8-10a8 8 0 0 0-16 0c0 5 3 8 8 10Zm0-15v12M8 10c1.5 0 3 1 4 2.5M16 10c-1.5 0-3 1-4 2.5',
-  history: 'M12 7v5l3 2M4 12a8 8 0 1 0 2.3-5.6M4 5v4h4',
-  geography:
-    'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c3-2.5 4.5-5.5 4.5-9S15 5.5 12 3M12 21c-3-2.5-4.5-5.5-4.5-9S9 5.5 12 3M4 12h16',
-  politics: 'M12 3v18M5 9h14M6 9l-2 5a3 3 0 0 0 4 0L6 9Zm12 0-2 5a3 3 0 0 0 4 0l-2-5ZM8 21h8',
+const ICON_ART: Record<string, ReactNode> = {
+  chinese: (
+    <>
+      <path
+        d="M6 11.5c5-2.5 9-2.5 14 0v18c-5-2.5-9-2.5-14 0v-18Z"
+        fill="#fff"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M34 11.5c-5-2.5-9-2.5-14 0v18c5-2.5 9-2.5 14 0v-18Z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10.5 16.5h5.5M10.5 21h5.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="m27.5 15 1.7 3.4 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5 1.7-3.4Z"
+        fill="#fbbf24"
+      />
+    </>
+  ),
+  math: (
+    <>
+      <rect x="8" y="5" width="24" height="30" rx="7" fill="currentColor" />
+      <rect x="12" y="9.5" width="16" height="7" rx="2.5" fill="#fff" opacity=".92" />
+      <circle cx="14" cy="22" r="2.2" fill="#fff" />
+      <circle cx="20" cy="22" r="2.2" fill="#fff" />
+      <circle cx="26" cy="22" r="2.2" fill="#fbbf24" />
+      <circle cx="14" cy="29" r="2.2" fill="#fff" />
+      <circle cx="20" cy="29" r="2.2" fill="#fbbf24" />
+      <circle cx="26" cy="29" r="2.2" fill="#fff" />
+    </>
+  ),
+  english: (
+    <>
+      <path
+        d="M20 5.5C11.2 5.5 4 11.3 4 19.2c0 4.4 2.4 8.3 6.3 11L9 35.5l7-3.2c1.2.2 2.5.3 3.9.3 8.8 0 16.1-5.9 16.1-13.4S28.8 5.5 20 5.5Z"
+        fill="currentColor"
+      />
+      <path
+        d="m15.3 28 4.7-12.5L24.7 28M17.1 23.3h5.8"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="31.5" cy="9.5" r="2.2" fill="#fbbf24" />
+    </>
+  ),
+  physics: (
+    <>
+      <circle cx="20" cy="17" r="9" fill="currentColor" />
+      <path
+        d="M16.2 27h7.6M17 31h6"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M20 4v3.2M6.5 10.5 8.8 13M33.5 10.5 31.2 13M4 20h3M33 20h3"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M16.4 16.8a3.7 3.7 0 0 1 3.6-3.6"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </>
+  ),
+  chemistry: (
+    <>
+      <path
+        d="M15 5h10M17 5v9L9 28a4 4 0 0 0 3.5 6h15A4 4 0 0 0 31 28l-8-14V5"
+        fill="#fff"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 25h16l2.2 4.3a3.2 3.2 0 0 1-2.8 4.7H12.6a3.2 3.2 0 0 1-2.8-4.7L12 25Z"
+        fill="currentColor"
+      />
+      <circle cx="26.5" cy="10" r="2.4" fill="#fbbf24" />
+      <circle cx="31" cy="15.5" r="1.7" fill="currentColor" />
+      <circle cx="17" cy="30" r="1.4" fill="#fff" opacity=".85" />
+    </>
+  ),
+  biology: (
+    <>
+      <path
+        d="M7.5 29C7.5 17 15.5 9.5 33 8c-1 14.5-8.2 23.5-20 23.5-2.4 0-4.4-1-5.5-2.5Z"
+        fill="currentColor"
+      />
+      <path
+        d="M11 27.5c4.5-6 9.8-10.2 17-13"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="m29 5.5 1.3 2.8 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4L29 5.5Z"
+        fill="#fbbf24"
+      />
+      <path
+        d="M11 35c4.5 1.6 10.5 1.6 16 0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </>
+  ),
+  history: (
+    <>
+      <path d="M10 7h20a3 3 0 0 1 3 3v3H7v-3a3 3 0 0 1 3-3Z" fill="currentColor" />
+      <path
+        d="M7 13h26v18a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V13Z"
+        fill="#fff"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      <path d="M13 20h14M13 25.5h9" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
+      <circle cx="28" cy="28.5" r="3.1" fill="#fbbf24" />
+    </>
+  ),
+  geography: (
+    <>
+      <circle cx="20" cy="20" r="14" fill="currentColor" />
+      <path
+        d="M9.5 14c3.7 1.8 6.7 1.8 9.6-1s6.8-2.9 9.8-1M7.8 23.5c4.7-2 7.8 1 11.5 1s5.4-2.9 10-2M17.2 6.5c-2.8 4-4 8.2-4 13.5s1.2 9.5 4 13.5M22.8 6.5c2.8 4 4 8.2 4 13.5s-1.2 9.5-4 13.5"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+      <circle cx="31.5" cy="8.5" r="2.4" fill="#fbbf24" />
+    </>
+  ),
+  politics: (
+    <>
+      <path d="M20 5 33 10v10c0 8-5.5 13-13 15C12.5 33 7 28 7 20V10L20 5Z" fill="currentColor" />
+      <path
+        d="M20 11 30 15v5c0 5.8-4.1 9.8-10 12-5.9-2.2-10-6.2-10-12v-5l10-4Z"
+        fill="#fff"
+        opacity=".92"
+      />
+      <path
+        d="M20 24.5s-4.8-2.9-4.8-5.8a2.7 2.7 0 0 1 4.8-1.7 2.7 2.7 0 0 1 4.8 1.7c0 2.9-4.8 5.8-4.8 5.8Z"
+        fill="currentColor"
+      />
+    </>
+  ),
 };
 
-const FALLBACK_PATH = 'M5 5h14v14H5z';
+const FALLBACK_ART = (
+  <path
+    d="M8 8h24v24H8zM13 15h14M13 21h10"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+);
 
 interface SubjectIconProps {
   /** 可传学科 key（如 english）或中文名（如 英语） */
@@ -24,38 +189,29 @@ interface SubjectIconProps {
 }
 
 /**
- * 学科图标：按学科主题色渲染浅色圆角底块 + 本地 SVG 线性图标，不依赖外部图标库。
+ * 学科卡通图标：圆润渐变底块 + 本地手绘风 SVG 插画，不依赖外部图标库。
  */
 export function SubjectIcon({ subject, size = 44, className = '' }: SubjectIconProps) {
   const config = resolveSubject(subject) ?? findSubjectByLabel(subject);
   const color = config?.color ?? '#64748b';
   const iconKey = config?.iconKey ?? '';
-  const path = ICON_PATHS[iconKey] ?? FALLBACK_PATH;
-  const iconSize = Math.round(size * 0.54);
+  const art = ICON_ART[iconKey] ?? FALLBACK_ART;
+  const iconSize = Math.round(size * 0.64);
 
   return (
     <span
       aria-hidden
-      className={`inline-flex shrink-0 items-center justify-center rounded-2xl ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-[20%] ${className}`}
       style={{
         width: size,
         height: size,
-        background: `linear-gradient(135deg, ${color}2b, ${color}10)`,
+        background: `radial-gradient(circle at 28% 22%, #ffffff 0%, ${color}2e 38%, ${color}12 100%)`,
         color,
-        boxShadow: `inset 0 0 0 1px ${color}14, 0 4px 12px ${color}1f`,
+        boxShadow: `inset 0 0 0 1px ${color}1f, 0 4px 12px ${color}1f`,
       }}
     >
-      <svg
-        viewBox="0 0 24 24"
-        width={iconSize}
-        height={iconSize}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d={path} />
+      <svg viewBox="0 0 40 40" width={iconSize} height={iconSize} fill="none" aria-hidden>
+        {art}
       </svg>
     </span>
   );

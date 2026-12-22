@@ -18,8 +18,10 @@ export interface SubjectConfig {
   label: string;
   /** 展示顺序，越小越靠前 */
   order: number;
-  /** 学科主题色 */
+  /** 学科主题色（图标/强调色） */
   color: string;
+  /** 学科卡片亮色背景（每个学科一种颜色） */
+  cardBg: string;
   /** SubjectIcon 内部图标映射 key */
   iconKey: string;
   /** 学科主页展示的模块入口 */
@@ -40,6 +42,7 @@ export const SUBJECTS: readonly SubjectConfig[] = [
     label: '语文',
     order: 1,
     color: '#e5484d',
+    cardBg: '#FFB3C7',
     iconKey: 'chinese',
     modules: ['units'],
     masteryLabels: GENERAL_MASTERY_LABELS,
@@ -50,6 +53,7 @@ export const SUBJECTS: readonly SubjectConfig[] = [
     label: '数学',
     order: 2,
     color: '#1677ff',
+    cardBg: '#A7C9FF',
     iconKey: 'math',
     modules: ['units'],
     masteryLabels: GENERAL_MASTERY_LABELS,
@@ -60,6 +64,7 @@ export const SUBJECTS: readonly SubjectConfig[] = [
     label: '英语',
     order: 3,
     color: '#3b82f6',
+    cardBg: '#D0C2FF',
     iconKey: 'english',
     modules: ['units', 'wordCards', 'dictation'],
     masteryLabels: ENGLISH_MASTERY_LABELS,
@@ -70,6 +75,7 @@ export const SUBJECTS: readonly SubjectConfig[] = [
     label: '物理',
     order: 4,
     color: '#7c3aed',
+    cardBg: '#9EE7F2',
     iconKey: 'physics',
     modules: ['units'],
     masteryLabels: GENERAL_MASTERY_LABELS,
@@ -80,6 +86,7 @@ export const SUBJECTS: readonly SubjectConfig[] = [
     label: '化学',
     order: 5,
     color: '#0f9d8a',
+    cardBg: '#FFC08A',
     iconKey: 'chemistry',
     modules: ['units'],
     masteryLabels: GENERAL_MASTERY_LABELS,
@@ -90,6 +97,7 @@ export const SUBJECTS: readonly SubjectConfig[] = [
     label: '生物',
     order: 6,
     color: '#1a9e5c',
+    cardBg: '#B6EBA8',
     iconKey: 'biology',
     modules: ['units'],
     masteryLabels: GENERAL_MASTERY_LABELS,
@@ -100,6 +108,7 @@ export const SUBJECTS: readonly SubjectConfig[] = [
     label: '历史',
     order: 7,
     color: '#b7791f',
+    cardBg: '#FFE28A',
     iconKey: 'history',
     modules: ['units'],
     masteryLabels: GENERAL_MASTERY_LABELS,
@@ -110,6 +119,7 @@ export const SUBJECTS: readonly SubjectConfig[] = [
     label: '地理',
     order: 8,
     color: '#0284c7',
+    cardBg: '#8FE3CD',
     iconKey: 'geography',
     modules: ['units'],
     masteryLabels: GENERAL_MASTERY_LABELS,
@@ -120,6 +130,7 @@ export const SUBJECTS: readonly SubjectConfig[] = [
     label: '道德与法治',
     order: 9,
     color: '#c2410c',
+    cardBg: '#FFB8A8',
     iconKey: 'politics',
     modules: ['units'],
     masteryLabels: GENERAL_MASTERY_LABELS,

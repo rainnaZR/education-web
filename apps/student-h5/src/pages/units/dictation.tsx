@@ -137,7 +137,7 @@ export default function DictationPage() {
       {vocabQuery.isError && <ErrorState onRetry={() => void vocabQuery.refetch()} />}
 
       {!vocabQuery.isLoading && !vocabQuery.isError && vocabularies.length === 0 && (
-        <EmptyState title="这个单元还没有单词" description="等待家长在管理端录入或批量导入单词。" />
+        <EmptyState title="这个单元还没有单词" description="等家长添加单词后再来看看吧。" />
       )}
 
       {!vocabQuery.isLoading && !vocabQuery.isError && vocabularies.length > 0 && finished && (
@@ -190,7 +190,7 @@ export default function DictationPage() {
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                className="min-h-[48px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-base text-slate-800 transition-colors focus:border-[#1677ff] focus:bg-white disabled:opacity-60"
+                className="min-h-[48px] w-full rounded-card border border-slate-200 bg-slate-50 px-3 py-3 text-base text-slate-800 transition-colors focus:border-[#1677ff] focus:bg-white disabled:opacity-60"
                 onChange={(event) => setAnswer(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === 'Enter') handleSubmit();

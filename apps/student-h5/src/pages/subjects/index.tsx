@@ -3,7 +3,8 @@ import { SUBJECTS } from '@education/common';
 import { useQuery } from '@tanstack/react-query';
 import { Button, ProgressBar } from 'antd-mobile';
 import { useNavigate } from 'react-router';
-import { ErrorState, LoadingState, SectionCard, SubjectIcon } from '@/components/ui';
+import { CartoonIcon, ErrorState, LoadingState, SectionCard, SubjectIcon } from '@/components/ui';
+import { buildSubjectCardStyle } from '@/utils/subjectCard';
 import { calcStudiedPercent, formatUnitTitle, getCurrentUnit, getUnitSubject } from '@/utils/units';
 
 export default function SubjectListPage() {
@@ -28,21 +29,10 @@ export default function SubjectListPage() {
         <div>
           <div className="flex items-center gap-2">
             <span
-              className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-[#e6f4ff] to-[#fff7e6] text-primary shadow-card"
+              className="flex h-9 w-9 items-center justify-center rounded-badge bg-gradient-to-br from-[#e6f4ff] to-[#fff7e6] text-primary shadow-card"
               aria-hidden
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4V5Zm16 0h-7v15a2 2 0 0 1 2-2h5V5Z" />
-              </svg>
+              <CartoonIcon name="book" size={22} />
             </span>
             <h1 className="m-0 text-2xl font-bold tracking-tight text-slate-800">学习</h1>
           </div>
@@ -87,7 +77,7 @@ export default function SubjectListPage() {
             </div>
           </div>
           <div
-            className="mt-3 rounded-xl bg-white/75 px-3 py-3"
+            className="mt-3 rounded-card bg-white/75 px-3 py-3"
             style={{ boxShadow: 'inset 0 0 0 1px rgba(15, 23, 42, 0.04)' }}
           >
             {isEnglishCurrent ? (
@@ -135,7 +125,7 @@ export default function SubjectListPage() {
           className="rounded-card px-4 py-4 text-sm text-slate-600 shadow-card"
           style={{ background: 'linear-gradient(135deg, #eef6ff, #fff7ed)' }}
         >
-          还没有学习内容，等待家长在管理端添加内容后，这里会出现各学科的学习进度。
+          还没有学习内容，等家长添加后，这里会出现各学科的学习进度。
         </div>
       )}
 
@@ -155,45 +145,51 @@ export default function SubjectListPage() {
             return (
               <SectionCard
                 key={subject.key}
-                style={{
-                  background: `linear-gradient(135deg, #ffffff 58%, ${subject.color}0d)`,
-                  boxShadow: `0 6px 20px ${subject.color}14`,
-                }}
+                className="relative overflow-hidden"
+                style={buildSubjectCardStyle(subject)}
               >
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-7 -top-8 h-28 w-28 rounded-full bg-white/40"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/25"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute right-4 top-4 h-2 w-2 rounded-full bg-white/90 shadow-[0_0_0_3px_rgba(255,255,255,0.25)]"
+                />
                 <button
                   type="button"
-                  className="flex min-h-[44px] w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent p-0 text-left transition-transform duration-150 active:scale-[0.99]"
+                  className="relative flex min-h-[44px] w-full cursor-pointer items-center gap-3 rounded-card border-0 bg-transparent p-0 text-left transition-transform duration-200 ease-out active:scale-[0.99]"
                   aria-label={`${subject.label}，${hasUnits ? `${subjectUnits.length} 个单元` : '暂无内容'}`}
                   onClick={() => navigate(`/subjects/${subject.key}`)}
                 >
-                  <SubjectIcon subject={subject.key} size={44} />
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-badge bg-white/90 shadow-card ring-1 ring-white/80">
+                    <SubjectIcon subject={subject.key} size={42} />
+                  </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-base font-semibold text-slate-800">
+                      <span className="text-base font-bold tracking-tight text-slate-800">
                         {subject.label}
                       </span>
-                      <span
-                        className="rounded-full px-2 py-0.5 text-[11px] font-medium"
-                        style={{
-                          backgroundColor: hasUnits ? `${subject.color}1f` : '#eef2f7',
-                          color: hasUnits ? subject.color : '#6b7280',
-                        }}
-                      >
+                      <span className="rounded-full bg-white/75 px-2 py-0.5 text-[11px] font-semibold text-slate-700 ring-1 ring-white/60">
                         {hasUnits ? '在学' : '暂无内容'}
                       </span>
                     </div>
-                    <p className="mt-1 mb-0 truncate text-xs text-slate-500">
+                    <p className="mt-1 mb-0 truncate text-xs font-medium text-slate-700/80">
                       {hasUnits && subjectCurrentUnit
                         ? `当前单元：${formatUnitTitle(subjectCurrentUnit)}`
                         : subject.emptyHint}
                     </p>
                   </div>
-                  <span className="shrink-0 text-lg text-slate-300" aria-hidden>
-                    ›
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/70 shadow-[0_2px_0_rgba(15,23,42,0.08)]">
+                    <CartoonIcon name="chevronRight" size={18} className="text-slate-700" />
                   </span>
                 </button>
 
-                <div className="mt-3 rounded-xl bg-white/80 px-3 py-3 shadow-[inset_0_0_0_1px_rgba(15,23,42,0.04)]">
+                <div className="relative mt-3 rounded-badge bg-white/90 px-3 py-3 shadow-card">
                   {hasUnits ? (
                     isEnglish && totalVocab > 0 ? (
                       <>

@@ -150,7 +150,7 @@ export default function CardsPage() {
       {vocabQuery.isError && <ErrorState onRetry={() => void vocabQuery.refetch()} />}
 
       {!vocabQuery.isLoading && !vocabQuery.isError && vocabularies.length === 0 && (
-        <EmptyState title="这个单元还没有单词" description="等待家长在管理端录入或批量导入单词。" />
+        <EmptyState title="这个单元还没有单词" description="等家长添加单词后再来看看吧。" />
       )}
 
       {!vocabQuery.isLoading && !vocabQuery.isError && vocabularies.length > 0 && finished && (
@@ -174,10 +174,10 @@ export default function CardsPage() {
         !finished &&
         current && (
           <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-1 rounded-full bg-slate-200/70 p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-card bg-slate-200/70 p-1">
               <button
                 type="button"
-                className={`min-h-[44px] flex-1 rounded-full border-0 text-sm ${
+                className={`min-h-[44px] flex-1 rounded-md border-0 text-sm ${
                   mode === 'EN_ZH'
                     ? 'bg-white font-medium text-primary shadow-card'
                     : 'bg-transparent text-slate-600'
@@ -188,7 +188,7 @@ export default function CardsPage() {
               </button>
               <button
                 type="button"
-                className={`min-h-[44px] flex-1 rounded-full border-0 text-sm ${
+                className={`min-h-[44px] flex-1 rounded-md border-0 text-sm ${
                   mode === 'ZH_EN'
                     ? 'bg-white font-medium text-primary shadow-card'
                     : 'bg-transparent text-slate-600'

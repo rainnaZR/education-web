@@ -11,7 +11,10 @@ export function logout(): Promise<void> {
   return http.post<void>('/auth/logout');
 }
 
-/** 获取当前登录用户信息 */
+/**
+ * 获取当前登录用户信息。
+ * 用于登录后静默刷新用户资料，失败时不触发全局错误提示（401 仍由请求层统一处理）。
+ */
 export function getUserInfo(): Promise<UserInfo> {
-  return http.get<UserInfo>('/auth/me');
+  return http.get<UserInfo>('/auth/me', { skipErrorNotify: true });
 }

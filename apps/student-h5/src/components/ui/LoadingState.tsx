@@ -6,7 +6,7 @@ interface LoadingStateProps {
  * 统一加载骨架屏：列表 / 单卡 / 网格三种形态，避免首屏空白。
  */
 export function LoadingState({ variant = 'list' }: LoadingStateProps) {
-  const blockClass = 'animate-pulse rounded-2xl bg-slate-200/70';
+  const blockClass = 'animate-pulse rounded-badge bg-slate-200/70';
 
   if (variant === 'card') {
     return (
@@ -20,9 +20,9 @@ export function LoadingState({ variant = 'list' }: LoadingStateProps) {
 
   if (variant === 'cards') {
     return (
-      <div className="grid grid-cols-3 gap-2" role="status" aria-label="加载中">
+      <div className="grid grid-cols-3 gap-2.5" role="status" aria-label="加载中">
         {Array.from({ length: 9 }, (_, index) => (
-          <div key={index} className={`h-[92px] ${blockClass}`} />
+          <div key={index} className={`h-[102px] rounded-panel ${blockClass}`} />
         ))}
       </div>
     );

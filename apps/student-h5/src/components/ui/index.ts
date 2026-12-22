@@ -1,4 +1,5 @@
 export * from './BottomTabBar';
+export * from './CartoonIcon';
 export * from './EmptyState';
 export * from './ErrorState';
 export * from './LoadingState';
@@ -6,4 +7,5 @@ export * from './MasteryTag';
 export * from './PageContainer';
 export * from './PageHeader';
 export * from './SectionCard';
+export * from './StudentAvatar';
 export * from './SubjectIcon';

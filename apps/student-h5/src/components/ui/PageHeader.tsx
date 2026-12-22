@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { SafeArea } from 'antd-mobile';
 import { useNavigate } from 'react-router';
+import { CartoonIcon } from './CartoonIcon';
 
 interface PageHeaderProps {
   title: string;
@@ -26,19 +27,7 @@ export function PageHeader({ title, backTo, extra }: PageHeaderProps) {
             className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent p-0 text-slate-700 transition-transform duration-150 active:scale-95 active:bg-slate-100"
             onClick={() => navigate(backTo)}
           >
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden
-            >
-              <path d="M15 5 8 12l7 7" />
-            </svg>
+            <CartoonIcon name="back" size={22} />
           </button>
         ) : (
           <span className="w-2 shrink-0" />
