@@ -95,7 +95,7 @@ export default function HomePage() {
               <CartoonIcon name="sparkle" size={14} className="shrink-0 text-[#FFE58F]" />
               <span className="line-clamp-2 leading-snug">{inspiration}</span>
             </span>
-            <span className="inline-flex shrink-0 items-center rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white/95 shadow-[0_1px_2px_rgba(7,45,120,0.14)] backdrop-blur-sm">
+            <span className="inline-flex shrink-0 items-center rounded-full border border-white/70 bg-gradient-to-br from-[#FFF7D6] to-[#FFE58F] px-2.5 py-1 text-[11px] font-semibold text-[#5C3B00] shadow-[0_2px_0_rgba(122,74,0,0.14)]">
               {dateLabel}
             </span>
           </div>
@@ -135,41 +135,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {isLoading && <LoadingState variant="cards" />}
-      {isError && <ErrorState onRetry={() => void refetch()} />}
-
-      {!isLoading && !isError && (
-        <SectionCard title="按学科学习" extra="选择学科开始学习">
-          <div className="grid grid-cols-3 gap-2.5">
-            {SUBJECTS.map((subject) => {
-              return (
-                <button
-                  key={subject.key}
-                  type="button"
-                  aria-label={`进入${subject.label}`}
-                  className="relative flex cursor-pointer flex-col items-center gap-2 overflow-hidden rounded-panel px-1.5 pb-3 pt-3.5 text-center transition-all duration-150 ease-out active:translate-y-[1px] active:scale-[0.98]"
-                  style={buildSubjectCardStyle(subject)}
-                  onClick={() => navigate(`/subjects/${subject.key}`)}
-                >
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute -right-5 -top-6 h-16 w-16 rounded-full bg-white/30"
-                  />
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute -bottom-6 -left-4 h-12 w-12 rounded-full bg-white/20"
-                  />
-                  <SubjectIcon subject={subject.key} size={48} className="relative" />
-                  <span className="relative text-sm font-bold leading-tight tracking-tight text-slate-800">
-                    {subject.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </SectionCard>
-      )}
 
       <section
         aria-label="今日概览"
@@ -230,6 +195,41 @@ export default function HomePage() {
           })}
         </dl>
       </section>
+
+      {isLoading && <LoadingState variant="cards" />}
+      {isError && <ErrorState onRetry={() => void refetch()} />}
+
+      {!isLoading && !isError && (
+        <SectionCard title="按学科学习" extra="选择学科开始学习">
+          <div className="grid grid-cols-3 gap-2.5">
+            {SUBJECTS.map((subject) => {
+              return (
+                <button
+                  key={subject.key}
+                  type="button"
+                  aria-label={`进入${subject.label}`}
+                  className="relative flex cursor-pointer flex-col items-center gap-2 overflow-hidden rounded-panel px-1.5 pb-3 pt-3.5 text-center transition-all duration-150 ease-out active:translate-y-[1px] active:scale-[0.98]"
+                  style={buildSubjectCardStyle(subject)}
+                  onClick={() => navigate(`/subjects/${subject.key}`)}
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -right-5 -top-6 h-16 w-16 rounded-full bg-white/30"
+                  />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-6 -left-4 h-12 w-12 rounded-full bg-white/20"
+                  />
+                  <SubjectIcon subject={subject.key} size={48} className="relative" />
+                  <span className="relative text-sm font-bold leading-tight tracking-tight text-slate-800">
+                    {subject.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </SectionCard>
+      )}
     </div>
   );
 }
