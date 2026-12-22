@@ -68,7 +68,7 @@ export default function HomePage() {
   return (
     <div className="space-y-4">
       <section
-        className="relative overflow-hidden rounded-[24px] border border-white/30 px-5 py-5 text-white"
+        className="relative overflow-hidden rounded-[20px] border border-white/30 px-5 py-5 text-white"
         style={{
           background:
             'radial-gradient(85% 105% at 86% 10%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 48%), radial-gradient(70% 80% at 8% 100%, rgba(255, 226, 138, 0.18) 0%, rgba(255, 226, 138, 0) 55%), linear-gradient(140deg, #0952c2 0%, #1677ff 48%, #3c8dff 100%)',
@@ -78,7 +78,7 @@ export default function HomePage() {
       >
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[24px] ring-1 ring-inset ring-white/10"
+          className="pointer-events-none absolute inset-0 rounded-[20px] ring-1 ring-inset ring-white/10"
         />
         <span
           aria-hidden
