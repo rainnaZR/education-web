@@ -3,6 +3,7 @@ import { isSafeInternalPath } from '@education/common';
 import { useMutation } from '@tanstack/react-query';
 import { Button, Form, Input, SafeArea, Toast } from 'antd-mobile';
 import { useNavigate, useSearchParams } from 'react-router';
+import { SubjectIcon } from '@/components/ui';
 import { useAuthStore } from '@/stores/auth';
 
 export default function LoginPage() {
@@ -23,46 +24,53 @@ export default function LoginPage() {
   });
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-white">
+    <div className="flex min-h-[100dvh] flex-col bg-gradient-to-b from-[#eef6ff] via-white to-[#fff8ef]">
       <SafeArea position="top" />
-      <div className="flex flex-1 flex-col justify-center px-6 pb-16">
-        <h1 className="mb-1 text-2xl font-semibold text-slate-800">学生学习平台</h1>
-        <p className="mb-8 text-sm text-slate-500">请使用学生账号登录</p>
-        <Form
-          layout="vertical"
-          initialValues={{ username: '', password: '' }}
-          onFinish={(values) =>
-            mutation.mutate({
-              username: String(values.username ?? ''),
-              password: String(values.password ?? ''),
-            })
-          }
-          footer={
-            <Button block type="submit" color="primary" size="large" loading={mutation.isPending}>
-              登录
-            </Button>
-          }
-        >
-          <Form.Item
-            name="username"
-            label="账号"
-            rules={[{ required: true, message: '请输入账号' }]}
+      <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center px-6 pb-16">
+        <div className="rounded-card bg-white/90 p-5 shadow-card backdrop-blur">
+          <div className="mb-6 flex flex-col items-center">
+            <SubjectIcon subject="english" size={56} />
+            <h1 className="mt-4 mb-1 text-center text-2xl font-bold tracking-tight text-slate-800">
+              学生学习平台
+            </h1>
+            <p className="m-0 text-center text-sm text-slate-500">欢迎回来，开始今天的学习吧</p>
+          </div>
+          <Form
+            layout="vertical"
+            initialValues={{ username: '', password: '' }}
+            onFinish={(values) =>
+              mutation.mutate({
+                username: String(values.username ?? ''),
+                password: String(values.password ?? ''),
+              })
+            }
+            footer={
+              <Button block type="submit" color="primary" size="large" loading={mutation.isPending}>
+                登录
+              </Button>
+            }
           >
-            <Input placeholder="请输入账号" autoComplete="username" clearable />
-          </Form.Item>
-          <Form.Item
-            name="password"
-            label="密码"
-            rules={[{ required: true, message: '请输入密码' }]}
-          >
-            <Input
-              placeholder="请输入密码"
-              type="password"
-              autoComplete="current-password"
-              clearable
-            />
-          </Form.Item>
-        </Form>
+            <Form.Item
+              name="username"
+              label="账号"
+              rules={[{ required: true, message: '请输入账号' }]}
+            >
+              <Input placeholder="请输入账号" autoComplete="username" clearable />
+            </Form.Item>
+            <Form.Item
+              name="password"
+              label="密码"
+              rules={[{ required: true, message: '请输入密码' }]}
+            >
+              <Input
+                placeholder="请输入密码"
+                type="password"
+                autoComplete="current-password"
+                clearable
+              />
+            </Form.Item>
+          </Form>
+        </div>
       </div>
       <SafeArea position="bottom" />
     </div>

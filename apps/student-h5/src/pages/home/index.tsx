@@ -1,106 +1,101 @@
-import { ENGLISH_SUBJECT, SUBJECT_OPTIONS } from '@education/common';
 import { fetchStudentUnits } from '@education/api';
+import { SUBJECTS } from '@education/common';
 import { useQuery } from '@tanstack/react-query';
-import { Button, ProgressBar, Tag } from 'antd-mobile';
 import { useNavigate } from 'react-router';
+import { ErrorState, LoadingState, SectionCard, SubjectIcon } from '@/components/ui';
 import { useAuthStore } from '@/stores/auth';
 
 export default function HomePage() {
   const user = useAuthStore((state) => state.user);
   const navigate = useNavigate();
-  const { data: units = [], isLoading } = useQuery({
+  const {
+    data: units = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['student', 'units'],
     queryFn: () => fetchStudentUnits(),
   });
 
-  const currentUnit = units.find((unit) => unit.isCurrent) ?? units[0];
-  const isEnglishUnit = currentUnit?.subject === ENGLISH_SUBJECT;
-  const studiedPercent =
-    currentUnit && isEnglishUnit && currentUnit.vocabularyCount > 0
-      ? Math.round((currentUnit.studiedCount / currentUnit.vocabularyCount) * 100)
-      : 0;
+  const hasUnits = units.length > 0;
 
   return (
-    <div className="space-y-3">
-      <section className="rounded-card bg-white p-4 shadow-sm">
-        <h1 className="m-0 text-lg font-semibold text-slate-800">
-          你好{user?.name ? `，${user.name}` : ''}
-        </h1>
-        <p className="mt-2 mb-0 text-sm text-slate-500">
-          {currentUnit
-            ? isEnglishUnit
-              ? '继续今天的学习吧，先记单词再听写巩固。'
-              : '继续今天的学习吧，按学科单元系统学习。'
-            : '还没有学习内容，请家长先录入单元和内容。'}
-        </p>
-      </section>
-
-      <section className="rounded-card bg-white p-4 shadow-sm">
-        <h2 className="m-0 text-base font-semibold text-slate-800">按学科学习</h2>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {SUBJECT_OPTIONS.map((subject) => {
-            const count = units.filter((unit) => unit.subject === subject).length;
-            return (
-              <button
-                key={subject}
-                type="button"
-                className="rounded-lg bg-slate-50 px-2 py-3 text-center active:bg-slate-100"
-                onClick={() => navigate(`/units?subject=${encodeURIComponent(subject)}`)}
-              >
-                <span className="block text-sm font-medium text-slate-800">{subject}</span>
-                <span className="mt-1 block text-xs text-slate-400">
-                  {count > 0 ? `${count} 个单元` : '暂无单元'}
-                </span>
-              </button>
-            );
-          })}
+    <div className="space-y-4">
+      <section className="relative overflow-hidden rounded-card bg-gradient-to-br from-[#0958d9] via-[#1668dc] to-[#3c89e8] px-5 py-5 text-white shadow-[0_10px_28px_rgba(22,119,255,0.28)]">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/10"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -bottom-10 right-10 h-24 w-24 rounded-full bg-white/10"
+        />
+        <div className="relative">
+          <div className="flex items-center gap-2">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.4l-1.8-4.9L5 9.7l5.2-1.8L12 3Z" />
+            </svg>
+            <span className="text-xs font-medium text-white">每日进步一点点</span>
+          </div>
+          <h1 className="mt-2 mb-0 text-2xl font-bold tracking-tight">
+            你好，{user?.name ?? '同学'}
+          </h1>
+          <p className="mt-1.5 mb-0 text-sm text-white">
+            {hasUnits
+              ? '今天也来学一点吧，选个学科开始吧'
+              : '暂无学习内容，等待家长在管理端添加内容'}
+          </p>
         </div>
       </section>
 
-      {isLoading && <p className="px-1 text-sm text-slate-500">加载中...</p>}
+      {isLoading && <LoadingState variant="cards" />}
+      {isError && <ErrorState onRetry={() => void refetch()} />}
 
-      {!isLoading && currentUnit && (
-        <section className="rounded-card bg-white p-4 shadow-sm">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="text-sm text-slate-500">
-              {currentUnit.subject} · {currentUnit.semester} · 当前学习单元
-            </span>
-            {currentUnit.isCurrent && <Tag color="primary">当前</Tag>}
+      {!isLoading && !isError && (
+        <SectionCard title="按学科学习" extra="选择学科开始学习">
+          <div className="grid grid-cols-3 gap-3">
+            {SUBJECTS.map((subject) => {
+              const count = units.filter((unit) => unit.subject === subject.label).length;
+              const hasContent = count > 0;
+              return (
+                <button
+                  key={subject.key}
+                  type="button"
+                  aria-label={`${subject.label}，${hasContent ? `${count} 个单元` : '暂无内容'}`}
+                  className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-0 px-2 py-3.5 text-center transition-transform duration-150 active:scale-95"
+                  style={{
+                    backgroundColor: `${subject.color}10`,
+                    boxShadow: `inset 0 0 0 1px ${subject.color}14`,
+                  }}
+                  onClick={() => navigate(`/subjects/${subject.key}`)}
+                >
+                  <SubjectIcon subject={subject.key} size={48} />
+                  <span className="text-sm font-semibold text-slate-800">{subject.label}</span>
+                  <span
+                    className="rounded-full px-2 py-0.5 text-[11px] font-medium"
+                    style={{
+                      backgroundColor: hasContent ? `${subject.color}1f` : '#eef2f7',
+                      color: hasContent ? subject.color : '#6b7280',
+                    }}
+                  >
+                    {hasContent ? `${count} 个单元` : '暂无内容'}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          <h2 className="m-0 text-base font-semibold text-slate-800">
-            第 {currentUnit.unitNo} 单元 · {currentUnit.title}
-          </h2>
-          {isEnglishUnit ? (
-            <div className="mt-3">
-              <ProgressBar percent={studiedPercent} />
-              <p className="mt-2 mb-0 text-xs text-slate-500">
-                共 {currentUnit.vocabularyCount} 个单词，已学 {currentUnit.studiedCount}
-                ，已掌握（会拼及以上）
-                {currentUnit.masteredCount}
-              </p>
-            </div>
-          ) : (
-            <p className="mt-2 mb-0 text-xs text-slate-500">该学科学习内容持续建设中。</p>
-          )}
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <Button color="primary" block onClick={() => navigate(`/units/${currentUnit.id}`)}>
-              开始学习
-            </Button>
-            <Button
-              block
-              fill="outline"
-              onClick={() => navigate(`/units?subject=${encodeURIComponent(currentUnit.subject)}`)}
-            >
-              本学科单元
-            </Button>
-          </div>
-        </section>
-      )}
-
-      {!isLoading && !currentUnit && (
-        <section className="rounded-card bg-white p-6 text-center shadow-sm">
-          <p className="m-0 text-sm text-slate-500">暂无单元，等待家长在管理端添加内容。</p>
-        </section>
+        </SectionCard>
       )}
     </div>
   );

@@ -2,7 +2,7 @@
 
 教育项目前端 monorepo，包含三个独立构建、独立部署的子应用与四个共享包。
 
-详细架构设计见 [`doc/education-web架构设计文档.md`](./doc/education-web架构设计文档.md)。
+详细架构设计见 [`doc/架构设计文档.md`](./doc/架构设计文档.md)；产品需求见 [`doc/教育平台PRD.md`](./doc/教育平台PRD.md)；学生端 H5 开发规格见 [`doc/学生端h5/功能蓝图PRD.md`](./doc/学生端h5/功能蓝图PRD.md)。
 
 ## 目录结构
 
@@ -16,7 +16,7 @@ education-web/
 │  ├─ config/            ESLint 预设、Vite 配置预设 createAppConfig
 │  ├─ common/            带前缀 storage、工具函数、常量（与框架业务无关）
 │  ├─ request/           axios 封装（依赖注入、错误归一化、401 并发去重）
-│  └─ api/               接口模块与类型（后端就绪后在此扩展）
+│  └─ api/               接口模块与类型（auth / study，后端 springdoc OpenAPI）
 ├─ pnpm-workspace.yaml   workspace + catalog 版本统一
 ├─ turbo.json            构建 / 类型检查任务编排与缓存
 ├─ tsconfig.base.json    共享 TS 配置与 @education/* 路径映射
@@ -69,7 +69,7 @@ pnpm build
 # 质量检查
 pnpm typecheck      # 三端 tsc --noEmit
 pnpm lint           # 全仓库 ESLint
-pnpm test           # Vitest（common 工具、request 错误处理与 401 去重）
+pnpm test           # Vitest（配置保留，当前仓库无测试文件）
 pnpm check          # typecheck + lint + test
 pnpm format         # Prettier 格式化
 ```
@@ -80,8 +80,8 @@ pnpm format         # Prettier 格式化
 
 | 变量                   | 说明                                                                                           |
 | ---------------------- | ---------------------------------------------------------------------------------------------- |
-| `VITE_API_BASE_URL`    | 接口前缀，占位 `/api`                                                                          |
-| `VITE_PROXY_TARGET`    | 开发代理目标；留空时不注册代理，接口直接走 dev server                                          |
+| `VITE_API_BASE_URL`    | 接口前缀 `/api`                                                                                |
+| `VITE_PROXY_TARGET`    | 开发代理目标；`.env.development` 为 `http://localhost:8080`，test/prod 留空                    |
 | `VITE_STORAGE_PREFIX`  | 本地存储前缀，用于隔离同域名下各端登录态：`edu_admin_` / `edu_student_pc_` / `edu_student_h5_` |
 | `VITE_PUBLIC_PATH`     | 部署 base 路径，默认 `/`，同域子路径部署时修改（如 `/admin/`）                                 |
 | `VITE_ROUTER_BASE`     | React Router basename；未配置时由 `VITE_PUBLIC_PATH` 推导                                      |
@@ -98,7 +98,8 @@ pnpm format         # Prettier 格式化
 - 401 处理：并发去重；清空本端 auth store → `queryClient.clear()` → 若不在 `/login` 则带上 `redirect` 跳转登录页。登录接口传 `skipAuthRedirect: true`，401 只提示错误不跳转。
 - 登录回跳参数使用 `isSafeInternalPath` 校验，仅允许站内单 `/` 路径。
 - 兼容 204 / 空响应体；取消请求不触发错误提示。
-- 接口地址目前为占位，无后端时可正常启动查看页面，登录请求需等后端或配置 `VITE_PROXY_TARGET` 后可用。
+- 后端 `education-server` 已落地，本地 dev 通过 Vite `/api` 代理联调（`http://localhost:8080`）；接口业务范围见 `doc/架构设计文档.md` 与 `education-server/doc/education-server架构设计文档.md`。
+- 角色路径隔离：`/api/admin/**` 仅 ADMIN，`/api/student/**` 仅 STUDENT，越权返回 403 JSON。
 
 ## 样式约定
 
