@@ -22,7 +22,7 @@ interface TodayOverviewMetric {
   label: string;
   icon: CartoonIconName;
   color: string;
-  /** 数值为空时展示「无」 */
+  /** 数值为空时展示「--」 */
   value: number | string | null | undefined;
 }
 
@@ -54,8 +54,9 @@ export default function HomePage() {
     SUBJECTS.some((subject) => subject.label === unit.subject),
   );
   const hasUnits = validUnits.length > 0;
-  const greeting = getTimeGreeting();
-  const dateLabel = getDateLabel();
+  /** 进入页面时计算一次，停留期间保持不变 */
+  const [greeting] = useState(getTimeGreeting);
+  const [dateLabel] = useState(getDateLabel);
   const [inspiration] = useState(getRandomHomeInspiration);
   const subtitle = isLoading
     ? '正在准备学习内容...'
@@ -208,7 +209,7 @@ export default function HomePage() {
                   key={subject.key}
                   type="button"
                   aria-label={`进入${subject.label}`}
-                  className="relative flex cursor-pointer flex-col items-center gap-2 overflow-hidden rounded-panel px-1.5 pb-3 pt-3.5 text-center transition-all duration-150 ease-out active:translate-y-[1px] active:scale-[0.98]"
+                  className="relative flex min-h-[102px] cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-panel px-1.5 pb-3 pt-3.5 text-center transition-all duration-150 ease-out active:translate-y-[1px] active:scale-[0.98]"
                   style={buildSubjectCardStyle(subject)}
                   onClick={() => navigate(`/subjects/${subject.key}`)}
                 >
