@@ -35,41 +35,93 @@ function renderArt(name: CartoonIconName, active: boolean): ReactNode {
       return (
         <>
           <path
-            d="M3.8 11.3 12 4l8.2 7.3v8.4a1.3 1.3 0 0 1-1.3 1.3h-4.3v-5.7H9.4V21H5.1a1.3 1.3 0 0 1-1.3-1.3v-8.4Z"
+            d="M4 11.2 12 4l8 7.2v7.3c0 1.2-.9 2.1-2 2.1h-3.8v-5.2H9.8v5.2H6c-1.1 0-2-.9-2-2.1v-7.3Z"
             fill={active ? 'currentColor' : 'none'}
           />
-          {active && <circle cx="12" cy="11.8" r="1.6" fill="#fff" stroke="none" />}
+          <path d="M16.6 5.8V3.8h2.1v3.8" fill="none" strokeWidth="2" />
+          <circle
+            cx="9.7"
+            cy="11.4"
+            r=".85"
+            fill={active ? '#fff' : 'currentColor'}
+            stroke="none"
+          />
+          <circle
+            cx="14.3"
+            cy="11.4"
+            r=".85"
+            fill={active ? '#fff' : 'currentColor'}
+            stroke="none"
+          />
+          <path
+            d="M10 13.7c.6.6 1.3.9 2 .9s1.4-.3 2-.9"
+            fill="none"
+            stroke={active ? '#fff' : 'currentColor'}
+            strokeWidth="1.5"
+          />
         </>
       );
     case 'learn':
       return (
         <>
           <path
-            d="M4 6.2c3-1 5.5-.7 8 .9v12c-2.5-1.6-5-1.9-8-.9v-12Z"
+            d="M3.8 6.3c2.9-.9 5.5-.7 8.2 1 2.7-1.7 5.3-1.9 8.2-1v12c-2.9-.9-5.5-.7-8.2 1-2.7-1.7-5.3-1.9-8.2-1v-12Z"
             fill={active ? 'currentColor' : 'none'}
           />
+          <path d="M12 7.3v12" strokeWidth="2" />
           <path
-            d="M20 6.2c-3-1-5.5-.7-8 .9v12c2.5-1.6 5-1.9 8-.9v-12Z"
-            fill={active ? 'currentColor' : 'none'}
+            d="M6.6 10h2.6M14.8 10h2.6"
+            stroke={active ? '#fff' : 'currentColor'}
+            strokeWidth="1.7"
           />
-          {active && <path d="M6.8 9.8h2.5M14.7 9.8h2.5" stroke="#fff" strokeWidth="1.6" />}
+          <path d="M15.3 5.2v6.1l1.8-1.2 1.8 1.2V5.9" fill="#FFD86B" stroke="none" />
         </>
       );
     case 'review':
       return (
         <>
-          <circle cx="12" cy="12.2" r="8.4" fill={active ? 'currentColor' : 'none'} />
-          <path d="M12 7.8v4.4l3 1.7" stroke={active ? '#fff' : 'currentColor'} strokeWidth="2" />
-          <circle cx="18.8" cy="5.2" r="2.2" fill="#fbbf24" stroke="none" />
+          <circle cx="12" cy="12.5" r="7.4" fill={active ? 'currentColor' : 'none'} />
+          <path
+            d="M12 8.3v4.4l2.8 1.6"
+            stroke={active ? '#fff' : 'currentColor'}
+            strokeWidth="1.9"
+          />
+          <path d="M5.4 6.3 7.7 4.5M18.6 6.3l-2.3-1.8" strokeWidth="2" />
+          <path d="M7.5 19 5.9 20.9M16.5 19l1.6 1.9" strokeWidth="2" />
+          <path
+            d="m19 3.2.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.9-1.4.9.3-1.6-1.2-1.1 1.6-.2.7-1.5Z"
+            fill="#FFD86B"
+            stroke="none"
+          />
         </>
       );
     case 'me':
       return (
         <>
-          <circle cx="12" cy="8.3" r="3.7" fill={active ? 'currentColor' : 'none'} />
+          <circle cx="12" cy="8.1" r="4.1" fill={active ? 'currentColor' : 'none'} />
           <path
-            d="M4.8 20.3c.7-4 3.5-6.2 7.2-6.2s6.5 2.2 7.2 6.2"
+            d="M4.3 20.4c.6-3.9 3.5-6.3 7.7-6.3s7.1 2.4 7.7 6.3"
             fill={active ? 'currentColor' : 'none'}
+          />
+          <circle
+            cx="10.4"
+            cy="7.9"
+            r=".75"
+            fill={active ? '#fff' : 'currentColor'}
+            stroke="none"
+          />
+          <circle
+            cx="13.6"
+            cy="7.9"
+            r=".75"
+            fill={active ? '#fff' : 'currentColor'}
+            stroke="none"
+          />
+          <path
+            d="M10.4 9.8c.5.5 1 .8 1.6.8s1.1-.3 1.6-.8"
+            fill="none"
+            stroke={active ? '#fff' : 'currentColor'}
+            strokeWidth="1.4"
           />
         </>
       );
