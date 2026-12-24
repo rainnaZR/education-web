@@ -8,6 +8,7 @@
     "node": ">=22.22.2"
   },
   "scripts": {
+    "dev": "turbo run dev --filter './apps/*'",
     "dev:admin": "pnpm --filter @education/admin-pc dev",
     "dev:student": "pnpm --filter @education/student-pc dev",
     "dev:h5": "pnpm --filter @education/student-h5 dev",

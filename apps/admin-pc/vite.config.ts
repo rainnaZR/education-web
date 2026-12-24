@@ -3,6 +3,6 @@ import tailwindcss from '@tailwindcss/vite';
 import { createAppConfig } from '@education/config/vite';
 
 export default createAppConfig({
-  port: 5173,
+  port: 1768,
   plugins: [react(), tailwindcss()],
 });

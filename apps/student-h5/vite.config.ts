@@ -2,6 +2,6 @@ import react from '@vitejs/plugin-react';
 import { createAppConfig } from '@education/config/vite';
 
 export default createAppConfig({
-  port: 5175,
+  port: 1770,
   plugins: [react()],
 });

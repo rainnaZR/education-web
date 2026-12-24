@@ -9,9 +9,9 @@
 ```
 education-web/
 ├─ apps/
-│  ├─ admin-pc/          @education/admin-pc    PC 管理端（端口 5173，antd 5）
-│  ├─ student-pc/        @education/student-pc   PC 学生端（端口 5174，antd 5）
-│  └─ student-h5/        @education/student-h5   H5 学生端（端口 5175，antd-mobile 5）
+│  ├─ admin-pc/          @education/admin-pc    PC 管理端（端口 1768，antd 5）
+│  ├─ student-pc/        @education/student-pc   PC 学生端（端口 1769，antd 5）
+│  └─ student-h5/        @education/student-h5   H5 学生端（端口 1770，antd-mobile 5）
 ├─ packages/
 │  ├─ config/            ESLint 预设、Vite 配置预设 createAppConfig
 │  ├─ common/            带前缀 storage、工具函数、常量（与框架业务无关）
@@ -56,9 +56,10 @@ src/
 pnpm install
 
 # 本地开发
-pnpm dev:admin      # http://localhost:5173
-pnpm dev:student    # http://localhost:5174
-pnpm dev:h5         # http://localhost:5175
+pnpm dev            # 同时启动三端：1768 / 1769 / 1770
+pnpm dev:admin      # 仅管理端 http://localhost:1768
+pnpm dev:student    # 仅学生 PC 端 http://localhost:1769
+pnpm dev:h5         # 仅学生 H5 端 http://localhost:1770
 
 # 构建（单端 / 全部）
 pnpm build:admin

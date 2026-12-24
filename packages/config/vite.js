@@ -28,7 +28,7 @@ export function createAppConfig({ port, plugins = [] } = {}) {
       },
       server: {
         port,
-        strictPort: true,
+        strictPort: false,
         host: true,
         proxy:
           proxyTarget && apiBase.startsWith('/')
@@ -42,7 +42,7 @@ export function createAppConfig({ port, plugins = [] } = {}) {
       },
       preview: {
         port,
-        strictPort: true,
+        strictPort: false,
       },
       build: {
         target: 'es2022',
